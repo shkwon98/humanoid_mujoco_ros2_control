@@ -13,7 +13,7 @@ def compose_wuji(robot_xml: str, description: Path,
     Mount coordinates are metres/radians in the +X-outward flange frame.
     Both sides use the single flange's fingerward +X and thumbward +Z axes.
     At arm joint zero both thumbs point up; fingers point toward robot right.
-    This is a simulation mount, not a model of a manufactured RB adapter.
+    Hand1 uses Wuji's rigid direct adapter, with the palm 30 mm from the flange.
     """
     if side not in ("left", "right") or hand_model not in (
         "wuji_hand", "wuji_hand2"
@@ -63,7 +63,7 @@ def compose_wuji(robot_xml: str, description: Path,
                            pos=flange_origin.get("xyz"), euler=flange_origin.get("rpy"))
     if hand_model == "wuji_hand":
         docking = ET.parse(
-            description / "urdf/wuji_hand/docking-ros.urdf").find("link")
+            description / "urdf/wuji_hand/direct-adapter-ros.urdf").find("link")
         docking.set("name", f"{side}_hand_docking_link")
         robot.append(docking)
         dock_body = ET.Element("body", name=docking.get("name"))
@@ -81,13 +81,13 @@ def compose_wuji(robot_xml: str, description: Path,
             ET.SubElement(dock_body, "geom", type="mesh", mesh=docking.get("name"),
                           group=str(group), contype=collide, conaffinity=collide,
                           density="0", rgba="0.8 0.8 0.8 1")
-        # Keep the docking-to-palm geometry; align both thumbs with flange +Z.
+        # Match the direct adapter's 30 mm palm seat; both thumbs follow flange +Z.
         dock_rpy = "0 1.5707963267948966 0"
         palm_rpy = "0 0 -1.5707963267948966" if side == "left" else "0 0 1.5707963267948966"
         mounts = [
-            (flange, "0.02725 0 0",
+            (flange, "0 0 0",
              dock_rpy, dock_body),
-            (dock_body, "0.00065 0 0.022",
+            (dock_body, "0.0005635075 0 0.030",
              palm_rpy, hand_body),
         ]
     else:

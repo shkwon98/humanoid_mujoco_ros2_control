@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="wuji-direct-adapter">
+  <link name="hand_docking_link">
+    <inertial>
+      <origin xyz="-0.000001092026186 -0.000000105420033 0.008389813586" rpy="0 0 0" />
+      <mass value="0.074990449319" />
+      <inertia ixx="1.534840395818e-05" ixy="-9.923785184281e-10" ixz="1.134223490826e-11" iyy="2.420239171215e-05" iyz="3.710559440192e-11" izz="3.208606797800e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rb_mujoco_description/meshes/wuji_hand/direct/direct_adapter.STL" />
+      </geometry>
+      <material name="wuji_docking_color">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rb_mujoco_description/meshes/wuji_hand/direct/direct_adapter.STL" />
+      </geometry>
+    </collision>
+  </link>
+</robot>

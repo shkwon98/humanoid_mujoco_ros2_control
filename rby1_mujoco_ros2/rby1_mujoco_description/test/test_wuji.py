@@ -85,10 +85,21 @@ for base, version in (("a", "v1.0"), ("a", "v1.1"), ("a", "v1.2"),
                 expected = pose([0, 0, offset], [0, 0, 0])
                 if hand == "wuji_hand":
                     sign = 1 if side == "left" else -1
-                    expected = expected @ pose([0,
-                                               0, -0.02725], [np.pi, 0, np.pi])
-                    expected = expected @ pose([0.00065, 0, 0.022],
+                    expected = expected @ pose([0, 0, 0], [np.pi, 0, np.pi])
+                    expected = expected @ pose([0.0005635075, 0, 0.030],
                                                [0, 0, -sign * np.pi / 2])
+                    adapter = robot.find(f"link[@name='{mount}']")
+                    assert adapter.find('collision/geometry/mesh').get('filename').endswith(
+                        '/direct_adapter.STL')
+                    np.testing.assert_allclose(float(adapter.find('inertial/mass').get('value')),
+                                               0.0749904493, atol=1e-10)
+                    # CAD M4 axes are at z=26 mm; the palm's axes are z=-4 mm.
+                    palm_from_flange = fixed_transform(robot, native, flange)
+                    for y in (-sign * 0.0005635075 - 0.011,
+                              -sign * 0.0005635075 + 0.011):
+                        bolt = palm_from_flange @ [0.0095, y, -0.004, 1]
+                        np.testing.assert_allclose(bolt[0], 0.026 - offset, atol=1e-9)
+                        np.testing.assert_allclose(abs(bolt[2]), 0.011, atol=1e-9)
                 np.testing.assert_allclose(fixed_transform(
                     robot, native, "ee_" + side), expected, atol=1e-9)
                 ee = data.body("EE_BODY_" + side[0].upper())

@@ -1,9 +1,9 @@
 <mujoco>
-  <body name="left_hand_docking_link" pos="0 0 -0.02725" quat="0 0 1 0">
-    <inertial pos="0.0 0.000613 0.008094" mass="0.051956" diaginertia="1.814727e-05 1.736668e-05 1.920788e-05" />
+  <body name="left_hand_docking_link" pos="0 0 0" quat="0 0 1 0">
+    <inertial pos="-0.000001092026186 -0.000000105420033 0.008389813586" mass="0.074990449319" fullinertia="1.534840395818e-05 2.420239171215e-05 3.208606797800e-05 -9.923785184281e-10 1.134223490826e-11 3.710559440192e-11" />
     <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.75 0.75 0.75 1" mesh="hand_docking_link" />
     <geom type="mesh" rgba="0.75 0.75 0.75 1" mesh="hand_docking_link" contype="1" conaffinity="1" />
-    <body name="left_palm_link" pos="0.00065 0 0.022" quat="0.707106781186548 0 0 -0.707106781186548">
+    <body name="left_palm_link" pos="0.0005635075 0 0.030" quat="0.707106781186548 0 0 -0.707106781186548">
       <inertial pos="-0.00297879327955292 -0.000452550870710431 0.0366547088987225" mass="0.16914" quat="-0.01772809 -0.04274722 0.09308295 0.99458230" diaginertia="1.40677446e-04 9.58896475e-05 5.81329061e-05" />
       <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.08 0.08 0.08 1" mesh="left_palm_link" />
       <geom type="mesh" rgba="0.08 0.08 0.08 1" mesh="left_palm_link" contype="1" conaffinity="1" />

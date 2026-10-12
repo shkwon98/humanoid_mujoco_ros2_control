@@ -88,7 +88,8 @@ Model options:
 - RB-Series: `hand_model` defaults to `none`; options are `wuji_hand`,
   `wuji_hand2`. `hand_side` selects `right` (default)
   or `left`, using a simulated mount attached directly to `flange`.
-  Hand1 retains its docking adapter; Hand2 attaches its native mount link.
+  Hand1 uses the rigid direct adapter with a 30 mm palm distance and no
+  45-degree twist; Hand2 attaches its native mount link.
   Hand descriptions use `flange` as their shared root with the body description;
   no `left_hand_base` or `right_hand_base` intermediate frame is created.
 - RBY1: `a_wuji` and `m_wuji` use Wuji hands. `hand_model` defaults to
@@ -96,8 +97,10 @@ Model options:
   `robot_version` defaults to `v1.2`; A models support `v1.0`–`v1.2`,
   M models support `v1.0`–`v1.3`.
   Wuji hands attach directly to `left_flange` and `right_flange`, which are also
-  the shared roots for body/hand descriptions. Hand1 keeps its docking adapter,
-  oriented so fingers follow flange +X and the thumb flange +Z; M v1.3 retains its 66.384 mm mounting offset. No intermediate
+  the shared roots for body/hand descriptions. Hand1 uses the rigid direct adapter
+  on both sides, with no 45-degree twist: fingers follow flange +X and the thumb
+  flange +Z. The palm origin is 30 mm from the flange face; M v1.3 retains its
+  66.384 mm mounting offset. No intermediate
   `left_hand_base` or `right_hand_base` frame is created.
 
 For example:
@@ -181,10 +184,24 @@ angles satisfy `q_native = q_model + offset`; driver state/commands and publishe
 TF must use a consistent convention. Existing startup physical postures are preserved.
 
 Hand1/Hand2 fingers follow flange +X and thumbs follow flange +Z on both sides.
-Hand1 docking geometry and translations, and the RBY1 M v1.3 axial correction,
-are retained. RBY1 physical hand orientations stay unchanged: thumbs forward,
+RB and RBY1 Hand1 use the direct adapter at a 30 mm palm distance, retaining
+the RBY1 M v1.3 axial correction.
+RBY1 hand orientations stay unchanged: thumbs forward,
 dorsa outward. RB thumbs now point up. Native gripper geometry is unchanged.
 URDF/MuJoCo composition tests cover both hands and the supported robot variants.
+
+The RB/RBY1 direct-adapter STL is derived from Wuji's MIT-licensed
+`hand/attachment/step/Direct-Adapter-Mount.step` (SHA-256
+`37dd0fd30ef3d5d59a22a1729e4324fd1af7feb683499d974ef0b6f35782c368`).
+Run `rby1_mujoco_ros2/rby1_mujoco_description/scripts/import_direct_adapter.py
+SOURCE.step OUTPUT.STL` with `cadquery-ocp` in an offline CAD environment to
+regenerate it. The converter uses 0.05 mm linear / 0.15 rad angular deflection,
+converts millimetres to metres, and reports mass/inertia for the source's 6061
+alloy density of 2700 kg/m³ (mass 74.990449 g, excluding fasteners).
+The palm M4 axes are 4 mm behind its origin and 22 mm apart. Matching the CAD's
+z=26 mm axes places the palm at z=30 mm, with a 0.5635075 mm lateral correction
+for the hand mesh's asymmetric origin. The same STL, mount and inertia are used
+by the RB/RBY1 URDF, MuJoCo and Cartesian collision model.
 
 ### Mobile bases
 

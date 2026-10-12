@@ -3,16 +3,16 @@
 
   <link name="left_hand_docking_link">
     <inertial>
-      <origin xyz="0.0 0.000613 0.008094" rpy="0 0 0" />
-      <mass value="0.051956" />
-      <inertia ixx="1.814727e-05" ixy="-2.035277e-10" ixz="8.570371e-11" iyy="1.736668e-05"
-        iyz="-4.906137e-07" izz="1.920788e-05" />
+      <origin xyz="-0.000001092026186 -0.000000105420033 0.008389813586" rpy="0 0 0" />
+      <mass value="0.074990449319" />
+      <inertia ixx="1.534840395818e-05" ixy="-9.923785184281e-10" ixz="1.134223490826e-11" iyy="2.420239171215e-05"
+        iyz="3.710559440192e-11" izz="3.208606797800e-05" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rby1_mujoco_description/meshes/wuji_hand/docking/hand_docking_link.STL" />
+          filename="package://rby1_mujoco_description/meshes/wuji_hand/direct/direct_adapter.STL" />
       </geometry>
       <material name="wuji_docking_color">
         <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
@@ -22,7 +22,7 @@
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://rby1_mujoco_description/meshes/wuji_hand/docking/hand_docking_link.STL" />
+          filename="package://rby1_mujoco_description/meshes/wuji_hand/direct/direct_adapter.STL" />
       </geometry>
     </collision>
   </link>
@@ -32,13 +32,13 @@
   <joint name="left_wuji_mount_joint" type="fixed">
     <parent link="left_flange" />
     <child link="left_hand_docking_link" />
-    <!-- Fingers follow flange +X; thumb follows flange +Z. -->
-    <origin xyz="${0.02725 - hand_mount_offset_z} 0 0" rpy="0 1.570796326794897 0" />
+    <!-- Direct adapter: flange face at z=0, palm seat at z=30 mm; no twist. -->
+    <origin xyz="${-hand_mount_offset_z} 0 0" rpy="0 1.570796326794897 0" />
   </joint>
 
   <joint name="left_hand_docking_joint" type="fixed">
     <parent link="left_hand_docking_link" />
     <child link="left_palm_link" />
-    <origin xyz="0.00065 0 0.022" rpy="0 0 -1.5707963267948966" />
+    <origin xyz="0.0005635075 0 0.030" rpy="0 0 -1.5707963267948966" />
   </joint>
 </robot>

@@ -14,8 +14,8 @@ from scipy.spatial.transform import Rotation
 
 root = Path(__file__).resolve().parents[1]
 compose = run_path(str(root / "urdf/compose_wuji.py"))["compose_wuji"]
-cases = (("rb5_850e", "wuji_hand"), ("rb5_850e", "wuji_hand2"),
-         ("rb20_1900es_u", "wuji_hand2"))
+cases = tuple((model.stem, "wuji_hand") for model in sorted((root / "mjcf").glob("rb*.xml"))) + (
+    ("rb5_850e", "wuji_hand2"), ("rb20_1900es_u", "wuji_hand2"))
 collisions = []
 for (arm, hand), side in product(cases, ("left", "right")):
     xml = xacro.process_file(str(root / "urdf/rb_mujoco.urdf.xacro"),
@@ -24,6 +24,12 @@ for (arm, hand), side in product(cases, ("left", "right")):
         xml, controllers = compose(xml, root,
                                    arm, hand, side, Path(directory))
         robot = ET.fromstring(xml)
+        if hand == "wuji_hand":
+            adapter = robot.find(f"link[@name='{side}_hand_docking_link']")
+            assert adapter.find('collision/geometry/mesh').get('filename').endswith(
+                '/direct_adapter.STL')
+            np.testing.assert_allclose(float(adapter.find('inertial/mass').get('value')),
+                                       0.074990449319, atol=1e-12)
         if hand == "wuji_hand2":
             assert any("/wuji_hand2_beta2/" in mesh.get("filename")
                        for mesh in robot.findall(".//mesh"))
@@ -81,7 +87,7 @@ for (arm, hand), side in product(cases, ("left", "right")):
                            "wuji_hand" else mount)
         rotation = flange.xmat.reshape(3, 3).T
         if hand == "wuji_hand":
-            position = [0.04925, 0, -0.00065]
+            position = [0.030, 0, -0.0005635075]
             orientation = Rotation.from_euler("y", np.pi / 2) * Rotation.from_euler(
                 "z", -np.pi / 2 if side == "left" else np.pi / 2)
         else:
