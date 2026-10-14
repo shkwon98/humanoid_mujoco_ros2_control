@@ -399,8 +399,10 @@ def launch_robot(context):
             namespace=interface["manager"],
             arguments=[
                 "--perspective-file",
-                Path(FindPackageShare("rb_mujoco_bringup").perform(context))
-                / "config/rb_mujoco.perspective",
+                str(
+                    Path(FindPackageShare("rb_mujoco_bringup").perform(context))
+                    / "config/rb_mujoco.perspective"
+                ),
                 "--force-discover",
             ],
             parameters=parameters,
